@@ -2,7 +2,7 @@
 #include "version.h"
 #include "resource_ids.h"
 
-IDI_APP ICON "LiteShell-small.ico"
+IDI_APP ICON "LiteShot.ico"
 IDR_DEFAULT_SETTINGS RCDATA "settings.default.ini"
 
 #define LITESHOT_FILE_DESC "LiteShot"

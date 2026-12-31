@@ -105,7 +105,7 @@ add_executable(LiteShot WIN32
 )
 target_include_directories(LiteShot PRIVATE res)
 set_source_files_properties(res/app.rc PROPERTIES OBJECT_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/res/LiteShell-small.ico;${CMAKE_CURRENT_SOURCE_DIR}/res/settings.default.ini")
+    "${CMAKE_CURRENT_SOURCE_DIR}/res/LiteShot.ico;${CMAKE_CURRENT_SOURCE_DIR}/res/settings.default.ini")
 target_link_libraries(LiteShot PRIVATE liteshot_tools dwmapi comctl32 uxtheme delayimp)
 target_link_options(LiteShot PRIVATE
     /DELAYLOAD:shell32.dll
