@@ -13,6 +13,7 @@ static const wchar_t kRunKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\
 static const wchar_t kRunValue[] = L"LiteShot";
 
 static const UINT_PTR kReloadTimerId = 1;
+static const UINT_PTR kTrimTimerId = 2;
 static const UINT kMsgReload = WM_APP + 1;
 static const UINT kMsgOpenUi = WM_APP + 2;
 static const UINT kMsgCapture = WM_APP + 3;
@@ -140,6 +141,7 @@ static void TriggerCapture()
     RunCapture(t0.QuadPart);
     g_d.capturing = false;
     TrimWorkingSet();
+    DaemonScheduleTrim();
 }
 
 static LRESULT CALLBACK DaemonWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
@@ -171,6 +173,9 @@ static LRESULT CALLBACK DaemonWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
                 LoadAndApply();
                 TrimWorkingSet();
             }
+        } else if (wp == kTrimTimerId) {
+            KillTimer(hwnd, kTrimTimerId);
+            TrimWorkingSet();
         }
         return 0;
     case WM_CLOSE:
@@ -345,6 +350,11 @@ void DaemonNotifyCapture()
 void DaemonNotifyQuit()
 {
     if (g_d.hwnd) PostMessageW(g_d.hwnd, WM_CLOSE, 0, 0);
+}
+
+void DaemonScheduleTrim()
+{
+    if (g_d.hwnd) SetTimer(g_d.hwnd, kTrimTimerId, 500, nullptr);
 }
 
 bool DaemonGetActiveHotkey(wchar_t* out, int cch)

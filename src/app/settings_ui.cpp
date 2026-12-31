@@ -841,8 +841,8 @@ static LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         g_ui.hwnd = nullptr;
         g_ui.scroll = nullptr;
         g_ui.recording = false;
-        // Trim unused UI pages back down once the Settings UI closes.
-        SetProcessWorkingSetSizeEx(GetCurrentProcess(), (SIZE_T)-1, (SIZE_T)-1, 0);
+        // Trim unused UI pages once DestroyWindow and child control cleanup have finished.
+        DaemonScheduleTrim();
         return 0;
     }
     return DefWindowProcW(hwnd, msg, wp, lp);

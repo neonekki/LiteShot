@@ -26,5 +26,6 @@ bool DaemonIsStartupEnabled();
 void DaemonNotifyReload();
 void DaemonNotifyCapture();
 void DaemonNotifyQuit();
+void DaemonScheduleTrim();
 bool DaemonGetActiveHotkey(wchar_t* out, int cch);
 const wchar_t* DaemonGetHotkeyMethod();

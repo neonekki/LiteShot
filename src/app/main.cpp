@@ -366,8 +366,23 @@ static int ParseArgs(const wchar_t* cmd, wchar_t* storage, int storageCap, const
     return argc;
 }
 
+static void HardenProcess()
+{
+    // Block third-party DLL injectors (e.g. OBS graphics-hook64.dll, Discord/RTSS/overlay WH_CBT hooks)
+    // from mapping into LiteShot and spawning background polling threads that burn idle CPU & RAM.
+    // All Windows system DLLs and WHQL GPU drivers (D3D11/DXGI for HDR) remain allowed.
+    PROCESS_MITIGATION_BINARY_SIGNATURE_POLICY sig = {};
+    sig.MicrosoftSignedOnly = 1;
+    SetProcessMitigationPolicy(ProcessSignaturePolicy, &sig, sizeof(sig));
+
+    PROCESS_MITIGATION_EXTENSION_POINT_DISABLE_POLICY ext = {};
+    ext.DisableExtensionPoints = 1;
+    SetProcessMitigationPolicy(ProcessExtensionPointDisablePolicy, &ext, sizeof(ext));
+}
+
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
 {
+    HardenProcess();
     static wchar_t argBuf[2048];
     const wchar_t* argv[32];
     int argc = ParseArgs(GetCommandLineW(), argBuf, ARRAYSIZE(argBuf), argv, ARRAYSIZE(argv));
