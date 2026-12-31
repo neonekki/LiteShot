@@ -368,6 +368,10 @@ static int ParseArgs(const wchar_t* cmd, wchar_t* storage, int storageCap, const
 
 static void HardenProcess()
 {
+    // Suppress Windows' modal "Bad Image (0xc0000428)" error dialog when the kernel blocks
+    // third-party injectors (like OBS graphics-hook64.dll) under MicrosoftSignedOnly.
+    SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX);
+
     // Block third-party DLL injectors (e.g. OBS graphics-hook64.dll, Discord/RTSS/overlay WH_CBT hooks)
     // from mapping into LiteShot and spawning background polling threads that burn idle CPU & RAM.
     // All Windows system DLLs and WHQL GPU drivers (D3D11/DXGI for HDR) remain allowed.
